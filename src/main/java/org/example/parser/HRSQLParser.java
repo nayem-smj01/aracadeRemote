@@ -1,10 +1,9 @@
 package org.example.parser;
 
+import lombok.extern.slf4j.Slf4j;
 import org.example.schema.ForeignKey;
 import org.example.schema.TableSchema;
 import org.example.exception.SQLFileLoadException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -17,9 +16,8 @@ import java.util.regex.Pattern;
  * Implementation of SQLParser for HR schema SQL files
  * Follows Single Responsibility Principle - only handles parsing
  */
+@Slf4j
 public class HRSQLParser implements SQLParser {
-    
-    private static final Logger log = LoggerFactory.getLogger(HRSQLParser.class);
     
     private String sqlContent;
     

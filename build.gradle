@@ -23,6 +23,11 @@ dependencies {
     implementation "com.arcadedb:arcadedb-network:${arcadedbVersion}"
     implementation "com.arcadedb:arcadedb-engine:${arcadedbVersion}"
 
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    testCompileOnly 'org.projectlombok:lombok:1.18.30'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.30'
     
     // Logging
     implementation 'org.slf4j:slf4j-api:2.0.9'
@@ -65,4 +70,10 @@ tasks.named('test') {
 tasks.named('run') {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.example.ArcadeDBClient'
+    
+    // Support passing arguments via -Pmode="create"
+    // Usage: ./gradlew run -Pmode="create"
+    if (project.hasProperty('mode')) {
+        args = [project.mode]
+    }
 }

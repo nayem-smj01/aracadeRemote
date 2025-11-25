@@ -1,21 +1,20 @@
 package org.example.schema;
 
-import com.arcadedb.query.sql.executor.ResultSet;
-import com.arcadedb.remote.RemoteDatabase;
+import java.util.Map;
+
+import lombok.extern.slf4j.Slf4j;
 import org.example.database.DatabaseConnection;
 import org.example.exception.DatabaseNotAvailableException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-import java.util.Map;
+import com.arcadedb.query.sql.executor.ResultSet;
+import com.arcadedb.remote.RemoteDatabase;
 
 /**
  * Implementation of SchemaInitializer for ArcadeDB
  * Follows Single Responsibility Principle - only handles schema creation
  */
+@Slf4j
 public class ArcadeDBSchemaInitializer implements SchemaInitializer {
-    
-    private static final Logger log = LoggerFactory.getLogger(ArcadeDBSchemaInitializer.class);
     
     private RemoteDatabase db;
     private Map<String, TableSchema> tableSchemas;

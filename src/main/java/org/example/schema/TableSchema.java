@@ -1,11 +1,22 @@
 package org.example.schema;
 
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Data class representing a database table schema
+ * 
+ * Uses Lombok annotations to reduce boilerplate:
+ * - @Getter: Generates getter methods for all fields
+ * - @Setter: Generates setter methods for all fields
+ * - @ToString: Generates toString() method
  */
+@Getter
+@Setter
+@ToString
 public class TableSchema {
     private String name;
     private List<String> columns;
@@ -16,32 +27,7 @@ public class TableSchema {
         this.columns = new ArrayList<>();
     }
     
-    public String getName() {
-        return name;
-    }
-    
-    public List<String> getColumns() {
-        return columns;
-    }
-    
     public void addColumn(String column) {
         columns.add(column);
-    }
-    
-    public String getPrimaryKey() {
-        return primaryKey;
-    }
-    
-    public void setPrimaryKey(String primaryKey) {
-        this.primaryKey = primaryKey;
-    }
-    
-    @Override
-    public String toString() {
-        return "TableSchema{" +
-                "name='" + name + '\'' +
-                ", columns=" + columns.size() +
-                ", primaryKey='" + primaryKey + '\'' +
-                '}';
     }
 }

@@ -1,16 +1,14 @@
 package org.example.database;
 
 import com.arcadedb.remote.RemoteDatabase;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * ArcadeDB-specific implementation of DatabaseConnection
  * Follows Single Responsibility Principle - only handles connection
  */
+@Slf4j
 public class ArcadeDBConnection implements DatabaseConnection {
-    
-    private static final Logger log = LoggerFactory.getLogger(ArcadeDBConnection.class);
     
     private String host;
     private int port;
