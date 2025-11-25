@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+ext {
+    arcadedbVersion = '25.9.1'
+}
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // ArcadeDB Remote Client
+    implementation "com.arcadedb:arcadedb-network:${arcadedbVersion}"
+    implementation "com.arcadedb:arcadedb-engine:${arcadedbVersion}"
+
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+    
+    // Testing
+    testImplementation platform('org.junit:junit-bom:5.10.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+application {
+  mainClass = 'org.example.ArcadeDBClient'
+}
+
+// Configure distribution tasks to handle duplicates
+tasks.withType(Copy).configureEach {
+  duplicatesStrategy = 'exclude'
+}
+
+// Apply duplicate strategy to all relevant task types
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(Tar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(Zip).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.named('run') {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.example.ArcadeDBClient'
+}
